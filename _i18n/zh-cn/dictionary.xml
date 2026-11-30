@@ -3333,28 +3333,23 @@
   <block id="3e8b47785f552431be7d4d61362e07a5" category="paragraph">控制台使您能够选择Cloud Volumes ONTAP的写入速度设置。在选择写入速度之前，您应该了解正常设置和高设置之间的差异以及使用高写入速度时的风险和建议。<block ref="12222f10612c9f092ca31c9e99478649" category="inline-link-macro-rx"></block> 。</block>
   <block id="6041ebe08ed919c9bb3702d66b612be1" category="paragraph">ONTAP包含多种存储效率功能，可以减少您所需的总存储量。在控制台中创建卷时，您可以选择启用这些功能的配置文件或禁用这些功能的配置文件。您应该了解有关这些功能的更多信息，以帮助您决定使用哪个配置文件。</block>
   <block id="5f0f6a263ce31d73e1f0d174cdeb2712" category="paragraph">NetApp存储效率功能具有以下优势：</block>
-  <block id="a89897d61f59af926b4d06d06e8b2884" category="summary">部署Cloud Volumes ONTAP时，您可以选择符合您的工作负载要求的预配置系统，也可以创建自己的配置。如果您选择自己的配置，您应该了解可用的选项。</block>
   <block id="70cc6814c68e3ce95f7b70c2f1ea3e9d" category="paragraph">在 Google Cloud 中部署Cloud Volumes ONTAP时，您可以选择符合您的工作负载要求的预配置系统，也可以创建自己的配置。如果您选择自己的配置，您应该了解可用的选项。</block>
   <block id="f1e89d709c35aed2650bbf12a55f1ba1" category="list-text"><block ref="f1e89d709c35aed2650bbf12a55f1ba1" category="inline-link-macro-rx"></block></block>
   <block id="18ff4ec9e6259918d45028a5d6040d91" category="section-title">选择支持的机器类型</block>
   <block id="64efea6517490623e51052b533085d96" category="paragraph">Cloud Volumes ONTAP支持多种机器类型，具体取决于您选择的许可证类型。</block>
-  <block id="d1d964d1db8731b3b8174fa845b85de0" category="paragraph">调整Cloud Volumes ONTAP系统的大小可以帮助您满足性能和容量要求。在选择机器类型、磁盘类型和磁盘大小时，您应该注意几个关键点：</block>
   <block id="3ea4bf9da7622edeeae1bf80e9c5cded" category="list-text">机器类型</block>
   <block id="33163c406a5fa4e618c360f9d6a2cf33" category="paragraph">请参阅以下内容以了解更多详细信息：</block>
   <block id="81aeb0f42709dc6b02c7b6a3dc77c5fc" category="list-text">为Cloud Volumes ONTAP创建卷时，您需要选择Cloud Volumes ONTAP用于磁盘的底层云存储。磁盘类型可以是以下任意一种：</block>
   <block id="c9f5fb49e1accd9e04bbc9f8698a138d" category="list-text">_区域 SSD 持久磁盘_：SSD 持久磁盘最适合需要高随机 IOPS 率的工作负载。</block>
   <block id="04cc1a164487ea3f644d6e322c5bb9ad" category="list-text">_区域平衡持久磁盘_：这些 SSD 通过提供每 GB 较低的 IOPS 来平衡性能和成本。</block>
-  <block id="8547d86d311be29912c3a5776b5c6d37" category="list-text">_区域标准持久磁盘_：标准持久磁盘经济实惠，可以处理顺序读/写操作。</block>
   <block id="95613450e4eb651fdb31145ab9ad324d" category="inline-link">Google Cloud 文档：区域持久磁盘（标准和 SSD）</block>
   <block id="c091d52d01449012f33f4f993b41417d" category="paragraph">欲了解更多详情，请参阅<block ref="61c2f059d82ddc0e246df7b9944d49f4" category="inline-link-rx"></block>。</block>
-  <block id="11d38a7256d0d4fd2244af8df450a246" category="list-text">部署Cloud Volumes ONTAP系统时，您需要选择初始磁盘大小。之后，您可以让NetApp Console为您管理系统的容量，但如果您想自己构建聚合，请注意以下事项：</block>
   <block id="e09827c232da4088f2ed4f8d307efa73" category="list-text">确定所需的空间，同时考虑性能。</block>
   <block id="3971baa53a59408437ace32571214622" category="list-text">持久磁盘的性能会随着磁盘大小和系统可用的 vCPU 数量自动扩展。</block>
   <block id="e7da4e1e24ab1e3a4e2e84b0ea38db62" category="list-text"><block ref="e7da4e1e24ab1e3a4e2e84b0ea38db62" category="inline-link-rx"></block></block>
   <block id="23c833d7eb89f871c96ceecdb7bc4770" category="inline-link">Google Cloud 文档：优化持久磁盘和本地 SSD 性能</block>
   <block id="d29db19a7031b577f72b1a54c1c332f9" category="list-text"><block ref="d29db19a7031b577f72b1a54c1c332f9" category="inline-link-rx"></block></block>
   <block id="355d42a7e00bcba864628f034b15cddb" category="inline-link-macro">查看 Google Cloud 中Cloud Volumes ONTAP系统数据的默认磁盘</block>
-  <block id="a4f07a5384bf6c0ff50811b7cfdaf1a5" category="paragraph">Google Cloud Compute Engine 对资源使用实施配额，因此您应确保在部署Cloud Volumes ONTAP之前尚未达到限制。</block>
   <block id="0708e6ef30240c1f7018e5cefe7026d8" category="paragraph">*单节点系统的网络信息*</block>
   <block id="b3ff996fe5c77610359114835baf9b38" category="cell">分区</block>
   <block id="db2c433819a1360bb1c3610a9817cabc" category="cell">VPC 网络</block>
@@ -3368,7 +3363,6 @@
   <block id="16d02e57fc208d2c24b3f5cd7527e48d" category="cell">VPC-2 和子网</block>
   <block id="f842fc334f5bc052d81236c37c753259" category="cell">VPC-3 和子网</block>
   <block id="2d4d84f16138a9fb32b47976a72ec863" category="paragraph">*单个区域中 HA 对的网络信息*</block>
-  <block id="7669beb3752fde839271f735bd3fd173" category="paragraph">控制台可让您选择Cloud Volumes ONTAP的写入速度设置，但 Google Cloud 中的高可用性 (HA) 对除外。在选择写入速度之前，您应该了解正常设置和高设置之间的差异以及使用高写入速度时的风险和建议。<block ref="12222f10612c9f092ca31c9e99478649" category="inline-link-macro-rx"></block> 。</block>
   <block id="72d7d9fbd92253175591abfdb19dc6a1" category="summary">在 AWS 中部署Cloud Volumes ONTAP时，您可以选择符合您的工作负载要求的预配置系统，也可以创建自己的配置。如果您选择自己的配置，您应该了解可用的选项。</block>
   <block id="b2908e7df27905e20924b93b3ff0b803" category="list-text"><block ref="b2908e7df27905e20924b93b3ff0b803" category="inline-link-macro-rx"></block></block>
   <block id="77ccb62da3cbac8ecfb3dcda7b4635b9" category="inline-link">AWS 文档：了解如何启用区域</block>
@@ -8095,9 +8089,7 @@
   <block id="99cce062974117a24e6e5bcfc4f1692c" category="list-text">Ubuntu 26.04 LTS Minimal （ubuntu-2604-resolute-amd64）</block>
   <block id="4318c964caa16790a31778fd2da5e0c0" category="list-text">提取下载的文件：<block ref="555b90a4c7bdb6bc696ca4ddf5851d9d" prefix=" " category="inline-code"></block></block>
   <block id="d60ee8fac4079eb02d49ccc8570fc702" category="inline-link-macro">支持的机器类型</block>
-  <block id="f26d5064ec18d8e9da84fafc14be3b79" category="list-text">查看<block ref="d02d1012f2c7f92c58fe94fc7a292e80" category="inline-link-macro-rx"></block>，然后查看 Google 提供的有关每种受支持机器类型的详细信息。将工作负载要求与机器类型的 vCPU 和内存数量相匹配。请注意，每个 CPU 内核都可以提高网络性能。</block>
   <block id="980c8d10db9dd7afd1be2c2d714209b7" category="inline-link">Google 文档：机器系列资源和比较指南</block>
-  <block id="8593c47ecdfcf05e8314769a560926d4" category="paragraph">请参见<block ref="4bd1c6385a41aa2d1c999a581cc60291" category="inline-link-rx"></block>以了解详细信息</block>
   <block id="3f4b66209ddd98ebf65e20ac1181e10e" category="summary">使用“快速创建”在 Google Cloud 中将 Cloud Volumes ONTAP 部署为单节点系统或 HA 对。</block>
   <block id="748c6018a91f0b297eabca93441b2135" category="paragraph">在决定将哪种许可选项与 AWS 中的 Cloud Volumes ONTAP 结合使用后，请完成一些设置步骤，以便在创建新系统时可以选择该选项。</block>
   <block id="37a87acf3f8a30eae834a071d9ed696f" category="paragraph">始终优先从您向 NetApp 购买的许可证中扣费，但如果您超出了许可容量或许可证期限已届满，则将按市场小时费率向您收费。</block>
@@ -8423,4 +8415,53 @@
   <block id="357be4e47fe6e7132dca092006062510" category="paragraph"><block ref="357be4e47fe6e7132dca092006062510" category="inline-image-macro-rx" type="image"></block></block>
   <block id="848755f433bd66788db4d5c6e554252d" category="paragraph">这是一个系统生成的 ID，映射到您的电子邮件。在 *NSS Management* 页面上，您可以从 <block ref="6a3f89871d33c6cbc194f4f6a8275a65" category="inline-image-macro-rx" type="image"></block> 菜单中显示您的电子邮件。</block>
   <block id="5c680c883d2069f8039766ada41f7c1f" category="list-text">如果您需要刷新登录凭据令牌，<block ref="6a3f89871d33c6cbc194f4f6a8275a65" category="inline-image-macro-rx" type="image"></block> 菜单中还有 *Update Credentials* 选项。</block>
+  <block id="76e7114bbd4bbbfa4dcbb7eb3c070297" category="doc">支持 Google Cloud 数据边界</block>
+  <block id="a3306500236d8c4b87be6f2ae7785cf8" category="paragraph">您现在可以在受 Assured Workloads 控制包管理的 Google Cloud 项目中部署 Cloud Volumes ONTAP。然后，Cloud Volumes ONTAP 工作负载将在您的组织应用于其其他 Google Cloud 工作负载的相同数据驻留和访问控制下运行。</block>
+  <block id="34c4b27807bf06ad195899472dcd9dea" category="paragraph">Cloud Volumes ONTAP 目前支持欧盟数据边界控制软件包。</block>
+  <block id="3cceaca2968cc6e89cf5ca127089fa5c" category="paragraph">对数据边界的支持不会引入新的 Cloud Volumes ONTAP 许可证或功能费用。您的 Cloud Volumes ONTAP 许可证和 Google Cloud 基础设施费用将继续适用。Google 单独管理 Assured Workloads 许可和支持条款。</block>
+  <block id="1de74b7685e7aad23258e625cc681a0d" category="inline-link-macro">使用 Google Cloud 数据边界配置 Cloud Volumes ONTAP</block>
+  <block id="b6b2402d997efaac3060807bba3af979" category="paragraph">有关详细信息，请参阅 <block ref="1f2f33fb24c0e296fb8e52684f3b238e" category="inline-link-macro-rx"></block>。</block>
+  <block id="4d7a38c57efc76f750ecf6d89b087118" category="inline-link-macro">使用 Google Cloud Data Boundary 配置 Cloud Volumes ONTAP</block>
+  <block id="fdb54321fdef1bcc034d44eee0cafa4f" category="admonition">如果您使用数据边界来满足数据驻留要求，则适用其他地区限制。有关详细信息，请参见 <block ref="68160854bd1c80ae69aa08a9be2ec64e" category="inline-link-macro-rx"></block>。</block>
+  <block id="63ad033240f9ba811df12a939b016a22" category="summary">为了满足数据驻留和访问保护要求，请在由 Assured Workloads 控制包管理的 Google Cloud 项目中部署 Cloud Volumes ONTAP。</block>
+  <block id="efcb50bb3772f3917bcceb1160a50b5e" category="paragraph">如果您的组织有管理数据驻留和访问护栏的法规要求，您可以在受 Assured Workloads 控制包管理的 Google Cloud 项目中部署 Cloud Volumes ONTAP。使用 Assured Workloads 控制包，数据将保留在您的项目和您选择的区域中（除非您配置了跨区域复制）。Cloud Volumes ONTAP 将仅在 Assured Workloads 组织策略强制执行的区域中部署节点、磁盘和分层存储桶。</block>
+  <block id="438eaf65e9a2e821d96a327ee9ac1caa" category="paragraph">对 Google Cloud 数据边界的支持不会增加 Cloud Volumes ONTAP 许可证或功能费用。您的 Cloud Volumes ONTAP 许可证和 Google Cloud 基础设施费用将继续适用。Google 单独管理 Assured Workloads 许可和支持条款。当您通过 KMIP 使用 Google Cloud KMS 客户管理的密钥或外部密钥管理器时，您将保留对加密密钥的保管权。</block>
+  <block id="cb04c05d922798f7fc7ffac354262d50" category="section-title">支持的控制包</block>
+  <block id="80e76c36ad0b2ba1241a4cb9161a8802" category="inline-link-macro">欧盟数据边界控制包</block>
+  <block id="ba6751086957e48cfa36760678764756" category="paragraph">目前，Cloud Volumes ONTAP 支持 <block ref="66f031d586448aae22c705734a564428" category="inline-link-macro-rx"></block>。确保您的部署与欧盟边界控制包中的区域保持一致。</block>
+  <block id="d08ccf52b4cdd08e41cfb99ec42e0b29" category="section-title">权限</block>
+  <block id="9ca62ff177dc3fed77268c23def89f8f" category="list-text">禁用 Deployment Manager API。</block>
+  <block id="f7a54ae1c15cb2ad5e97a40db91f9f57" category="inline-link-macro">服务帐户</block>
+  <block id="7f3189cf4584c08ed8ec38aae584307a" category="list-text">删除 <block ref="5098497bace6478d48ceed56aaef2bbe" category="inline-link-macro-rx"></block> 中的任何 Deployment Manager IAM 权限。</block>
+  <block id="d3846482b7a5f3467b05518965422219" category="inline-link-macro">Google Cloud 权限</block>
+  <block id="b802a24e8f896b774e161621d93e206f" category="admonition">要查看所需的服务帐户权限，请参见 <block ref="4f6e5ae613a1ebcc913b95582f6cd2aa" category="inline-link-macro-rx"></block>。</block>
+  <block id="ff31982aef870d546d52f49bb30ef34b" category="section-title">部署要求</block>
+  <block id="2cf443326183269cf34d1fbfa8f27aae" category="paragraph">如果您使用的是客户管理的加密密钥，请在数据边界的受支持区域中配置 Cloud KMS 环，并授予 Cloud Volumes ONTAP 服务帐户访问权限。有关详细信息，请参阅 <block ref="f5927c8626ee64605d022f2af38f0ef8" category="inline-link-macro-rx"></block>。</block>
+  <block id="431a986a6fc9ef4774346ecf26fddcdb" category="section-title">配置 Assured Workloads 文件夹</block>
+  <block id="5caef427a1a8b03e9975a52855fde10d" category="inline-link-macro">创建新的 Assured Workloads 文件夹</block>
+  <block id="cbbf73bee810ba5424d3d5700441a3c9" category="paragraph">要为 Google Cloud 的 Cloud Volumes ONTAP 部署配置数据边界，请创建一个 Assured Workloads 文件夹。在控制包允许的区域中，将 Cloud Volumes ONTAP 部署在该文件夹下的项目中。有关详细信息，请参阅 <block ref="5073fd5e45b011eaed5fd57e9022e962" category="inline-link-macro-rx"></block>。</block>
+  <block id="4b057699d1a7c2d1e82719f1282a2ef5" category="paragraph">Google Cloud 会对该文件夹中的项目强制执行程序包的控制措施，例如允许的区域和服务。网络、加密密钥和访问配置应保持在边界和允许的区域内。</block>
+  <block id="a2a2162c2b442602900e488fc6ecbedc" category="inline-link-macro">Google Cloud 数据边界</block>
+  <block id="d9032812b5c59a15aac2dad771e946b1" category="list-text"><block ref="d9032812b5c59a15aac2dad771e946b1" category="inline-link-macro-rx"></block></block>
+  <block id="5073fd5e45b011eaed5fd57e9022e962" category="list-text"><block ref="5073fd5e45b011eaed5fd57e9022e962" category="inline-link-macro-rx"></block></block>
+  <block id="5b77fb1a990fdf84a9316de6ea1967b8" category="list-text"><block ref="5b77fb1a990fdf84a9316de6ea1967b8" category="inline-link-macro-rx"></block></block>
+  <block id="06a62ff106957757a2928a7c710d7365" category="list-text"><block ref="06a62ff106957757a2928a7c710d7365" category="inline-link-macro-rx"></block></block>
+  <block id="3d02e585e29b663a54751b145e488e87" category="inline-link-macro">管理对 Google Cloud 中服务帐户的访问</block>
+  <block id="811b5410f04cb63acf19802dbc7556ea" category="list-text"><block ref="811b5410f04cb63acf19802dbc7556ea" category="inline-link-macro-rx"></block></block>
+  <block id="4f6e5ae613a1ebcc913b95582f6cd2aa" category="list-text"><block ref="4f6e5ae613a1ebcc913b95582f6cd2aa" category="inline-link-macro-rx"></block></block>
+  <block id="f04f33e0657f5318de89aa8c64012174" category="inline-link-macro">使用 Google Cloud 数据边界配置 Cloud Volumes ONTAP</block>
+  <block id="78d804c28f4ada995c91d0b662405aa2" category="admonition">如果您使用数据边界来满足数据驻留要求，则需要满足其他区域、API、配置和服务帐户要求。有关详细信息，请参阅 <block ref="9a299611a192b9540ce49437967a290f" category="inline-link-macro-rx"></block>。</block>
+  <block id="056b618eeb43cf858fe63216e52b5ee9" category="summary">通过选择许可证、区域、机器类型、磁盘类型和大小、写入速度以及卷使用配置文件，在 Google Cloud 中规划您的 Cloud Volumes ONTAP 配置。</block>
+  <block id="9a62c9d90ce45a022759433755690889" category="admonition">如果您使用的是 Google Cloud Data Boundary，则适用其他地区限制。有关详细信息，请参见 <block ref="68160854bd1c80ae69aa08a9be2ec64e" category="inline-link-macro-rx"></block>。</block>
+  <block id="99d92d5a83c21691f0b21aaa73b94f52" category="paragraph">Cloud Volumes ONTAP 系统的原始容量限制与许可证绑定。其他限制会影响聚合和卷的大小。在规划配置时，请考虑这些限制。</block>
+  <block id="dfbedb291dc8c786f9517b86a0f2a375" category="paragraph">调整 Cloud Volumes ONTAP 系统的大小可帮助您满足性能和容量要求。在选择计算机类型、磁盘类型和磁盘大小时，请记住以下几个要点：</block>
+  <block id="162b9d2cee0e1fe99a432f8520c5e919" category="list-text">查看<block ref="d02d1012f2c7f92c58fe94fc7a292e80" category="inline-link-macro-rx"></block>，然后查看 Google 提供的有关每种受支持机器类型的详细信息。将您的工作负载要求与该机器类型的 vCPU 和内存数量相匹配。请注意，每个 CPU 内核都会提高网络性能。</block>
+  <block id="6b00c165d88d037066a30098a27eedb6" category="paragraph">有关更多详细信息，请参阅<block ref="4bd1c6385a41aa2d1c999a581cc60291" category="inline-link-rx"></block>。</block>
+  <block id="b9988fd2756004d38e0f1aec27508c54" category="list-text">_Zonal 标准永久磁盘_：标准永久磁盘经济实惠，可以处理连续读/写操作。</block>
+  <block id="25b3b52be1feea57808ede9d6dfe518b" category="list-text">部署 Cloud Volumes ONTAP 系统时，您需要选择初始磁盘大小。之后，您可以让 NetApp Console 为您管理系统的容量，但如果您想自己构建聚合，请注意以下几点：</block>
+  <block id="354ac5e155e7cd43f454997fea669114" category="paragraph">除了用户数据的存储之外，控制台还为 Cloud Volumes ONTAP 系统数据（引导数据、根数据、核心数据和 NVRAM）购买云存储。为了帮助您进行规划，请在部署 Cloud Volumes ONTAP 之前查看这些详细信息。</block>
+  <block id="411699cb353c2b3690082b66eb19a30b" category="paragraph">Google Cloud Compute Engine 会强制执行资源使用配额，因此您应确保在部署 Cloud Volumes ONTAP 之前尚未达到限制。</block>
+  <block id="c047282af1fbc7c465d648951aecb7e4" category="paragraph">通过控制台，您可以为 Cloud Volumes ONTAP 选择写入速度设置，但 Google Cloud 中的高可用性（HA）对除外。在选择写入速度之前，请了解正常和高设置之间的差异，以及高写入速度的风险和建议<block ref="12222f10612c9f092ca31c9e99478649" category="inline-link-macro-rx"></block>。</block>
+  <block id="90ceac0af0bf2412e854b9a7e499c868" category="section-title">2026年11月30日</block>
+  <block id="58ac139fcc18efc520c868ff99b7f3c2" category="sidebar">Cloud Volumes ONTAP 和 Google Cloud Data Boundary</block>
 </blocks>

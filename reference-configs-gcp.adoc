@@ -479,7 +479,14 @@ Cloud Volumes ONTAP 9.18.1 及更高版本支持 C3 系列虚拟机的本地 SSD
 
 有关 Google Cloud 区域支持，请参见 https://www.netapp.com/cloud-volumes-ontap/supported-regions/["Cloud Volumes 全球区域"^]。
 
-.相关链接
+
+NOTE: 如果您使用数据边界来满足数据驻留要求，则适用其他地区限制。有关详细信息，请参见 link:task-data-boundary-gcp.html["使用 Google Cloud Data Boundary 配置 Cloud Volumes ONTAP"]。
+
+
+
+[[more-information]]
+== 更多信息
+
 * https://cloud.google.com/compute/docs/disks/["Google Cloud 文档：存储选项"^]
 * https://cloud.google.com/compute/docs/general-purpose-machines#n1_machines["Google Cloud 文档：N1 系列通用机器类型"^]
 * https://cloud.google.com/compute/docs/general-purpose-machines#n2_series["Google Cloud 文档：N2 系列通用机器类型"^]

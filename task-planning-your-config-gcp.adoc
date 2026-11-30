@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar 
 permalink: task-planning-your-config-gcp.html 
-keywords: license, disk, ebs, storage, size, write speed, volume usage, capacity, limit, configurations, virtual machine, vm, regions, supported disks, disk types, use profile, thin provisioning, deduplication, compression, shared instance, dedicated instance, write speed, high write speed, normal write speed, network information, worksheet, limit, limits, storage limits, volume limit, aggregate limit, maximum volume size, maximum aggregate size, supported machine types, supported virtual machines, supported vms, supported instances 
-summary: 部署Cloud Volumes ONTAP时，您可以选择符合您的工作负载要求的预配置系统，也可以创建自己的配置。如果您选择自己的配置，您应该了解可用的选项。 
+keywords: license, disk, storage, size, write speed, volume usage, capacity, limit, configurations, virtual machine, vm, regions, supported disks, disk types, use profile, thin provisioning, deduplication, compression, shared instance, dedicated instance, high write speed, normal write speed, network information, worksheet, limits, storage limits, volume limit, aggregate limit, maximum volume size, maximum aggregate size, supported machine types, supported virtual machines, supported vms, supported instances, assured workloads, data boundary 
+summary: 通过选择许可证、区域、机器类型、磁盘类型和大小、写入速度以及卷使用配置文件，在 Google Cloud 中规划您的 Cloud Volumes ONTAP 配置。 
 ---
 = 在 Google Cloud 中规划您的Cloud Volumes ONTAP配置
 :hardbreaks:
@@ -35,6 +35,9 @@ Cloud Volumes ONTAP有多种许可选项。每个选项都可以让您选择符�
 Cloud Volumes ONTAP 在大多数 Google Cloud 地区均受支持。 https://www.netapp.com/cloud-volumes-ontap/supported-regions/["查看支持区域的完整列表"^].
 
 
+NOTE: 如果您使用的是 Google Cloud Data Boundary，则适用其他地区限制。有关详细信息，请参见 link:task-data-boundary-gcp.html["使用 Google Cloud Data Boundary 配置 Cloud Volumes ONTAP"]。
+
+
 
 [[choose-a-supported-machine-type]]
 == 选择支持的机器类型
@@ -48,7 +51,7 @@ link:reference-configs-gcp.html["Google Cloud 中 Cloud Volumes ONTAP 支持的�
 [[understand-storage-limits]]
 == 了解存储限制
 
-Cloud Volumes ONTAP系统的原始容量限制与许可证相关。额外的限制会影响聚合和卷的大小。在规划配置时您应该注意这些限制。
+Cloud Volumes ONTAP 系统的原始容量限制与许可证绑定。其他限制会影响聚合和卷的大小。在规划配置时，请考虑这些限制。
 
 https://docs.netapp.com/us-en/cloud-volumes-ontap-relnotes/reference-limits-gcp.html["Google Cloud 中 Cloud Volumes ONTAP 的存储限制"^]
 
@@ -57,12 +60,12 @@ https://docs.netapp.com/us-en/cloud-volumes-ontap-relnotes/reference-limits-gcp.
 [[size-your-system-in-google-cloud]]
 == 在 Google Cloud 中调整系统大小
 
-调整Cloud Volumes ONTAP系统的大小可以帮助您满足性能和容量要求。在选择机器类型、磁盘类型和磁盘大小时，您应该注意几个关键点：
+调整 Cloud Volumes ONTAP 系统的大小可帮助您满足性能和容量要求。在选择计算机类型、磁盘类型和磁盘大小时，请记住以下几个要点：
 
-机器类型:: 查看link:reference-configs-gcp.html["支持的机器类型"]，然后查看 Google 提供的有关每种受支持机器类型的详细信息。将工作负载要求与机器类型的 vCPU 和内存数量相匹配。请注意，每个 CPU 内核都可以提高网络性能。
+机器类型:: 查看link:reference-configs-gcp.html["支持的机器类型"]，然后查看 Google 提供的有关每种受支持机器类型的详细信息。将您的工作负载要求与该机器类型的 vCPU 和内存数量相匹配。请注意，每个 CPU 内核都会提高网络性能。
 +
 --
-请参见 https://cloud.google.com/compute/docs/machine-types["Google 文档：机器系列资源和比较指南"^]以了解详细信息
+有关更多详细信息，请参阅 https://cloud.google.com/compute/docs/machine-types["Google 文档：机器系列资源和比较指南"^]。
 
 --
 磁盘类型:: 为Cloud Volumes ONTAP创建卷时，您需要选择Cloud Volumes ONTAP用于磁盘的底层云存储。磁盘类型可以是以下任意一种：
@@ -70,14 +73,14 @@ https://docs.netapp.com/us-en/cloud-volumes-ontap-relnotes/reference-limits-gcp.
 --
 * _区域 SSD 持久磁盘_：SSD 持久磁盘最适合需要高随机 IOPS 率的工作负载。
 * _区域平衡持久磁盘_：这些 SSD 通过提供每 GB 较低的 IOPS 来平衡性能和成本。
-* _区域标准持久磁盘_：标准持久磁盘经济实惠，可以处理顺序读/写操作。
+* _Zonal 标准永久磁盘_：标准永久磁盘经济实惠，可以处理连续读/写操作。
 +
 欲了解更多详情，请参阅 https://cloud.google.com/compute/docs/disks/#pdspecs["Google Cloud 文档：区域持久磁盘（标准和 SSD）"^]。
 
 
 
 --
-磁盘大小:: 部署Cloud Volumes ONTAP系统时，您需要选择初始磁盘大小。之后，您可以让NetApp Console为您管理系统的容量，但如果您想自己构建聚合，请注意以下事项：
+磁盘大小:: 部署 Cloud Volumes ONTAP 系统时，您需要选择初始磁盘大小。之后，您可以让 NetApp Console 为您管理系统的容量，但如果您想自己构建聚合，请注意以下几点：
 +
 --
 * 聚合中的所有磁盘必须具有相同的大小。
@@ -101,12 +104,12 @@ https://docs.netapp.com/us-en/cloud-volumes-ontap-relnotes/reference-limits-gcp.
 [[view-default-system-disks]]
 == 查看默认系统磁盘
 
-除了用户数据的存储之外，控制台还购买了Cloud Volumes ONTAP系统数据（启动数据、根数据、核心数据和NVRAM）的云存储。出于规划目的，在部署Cloud Volumes ONTAP之前查看这些详细信息可能会有所帮助。
+除了用户数据的存储之外，控制台还为 Cloud Volumes ONTAP 系统数据（引导数据、根数据、核心数据和 NVRAM）购买云存储。为了帮助您进行规划，请在部署 Cloud Volumes ONTAP 之前查看这些详细信息。
 
 * link:reference-configs-gcp.html#google-cloud-single-node["查看 Google Cloud 中Cloud Volumes ONTAP系统数据的默认磁盘"]。
 * https://docs.cloud.google.com/docs/quotas/overview["Google Cloud 文档：云配额概述"^]
 +
-Google Cloud Compute Engine 对资源使用实施配额，因此您应确保在部署Cloud Volumes ONTAP之前尚未达到限制。
+Google Cloud Compute Engine 会强制执行资源使用配额，因此您应确保在部署 Cloud Volumes ONTAP 之前尚未达到限制。
 
 
 
@@ -206,7 +209,7 @@ TIP: Console 代理还需要系统磁盘。 https://docs.netapp.com/us-en/consol
 [[choose-a-write-speed]]
 == 选择写入速度
 
-控制台可让您选择Cloud Volumes ONTAP的写入速度设置，但 Google Cloud 中的高可用性 (HA) 对除外。在选择写入速度之前，您应该了解正常设置和高设置之间的差异以及使用高写入速度时的风险和建议。link:concept-write-speed.html["了解有关写入速度的更多信息"] 。
+通过控制台，您可以为 Cloud Volumes ONTAP 选择写入速度设置，但 Google Cloud 中的高可用性（HA）对除外。在选择写入速度之前，请了解正常和高设置之间的差异，以及高写入速度的风险和建议link:concept-write-speed.html["了解有关写入速度的更多信息"]。
 
 
 

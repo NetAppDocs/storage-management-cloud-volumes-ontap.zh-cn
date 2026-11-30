@@ -39,6 +39,9 @@ summary: 您可以在单系统配置中启动Cloud Volumes ONTAP ，也可以在
 +
 link:task-set-up-licensing-google.html["了解如何设置许可"] 。
 
+
+
+[[APIs]]
 * Google Cloud API 应该 https://cloud.google.com/apis/docs/getting-started#enabling_apis["在您的项目中启用"^]：
 +
 ** 云部署管理器 V2 API
@@ -49,6 +52,9 @@ link:task-set-up-licensing-google.html["了解如何设置许可"] 。
 
 
 
+
+
+IMPORTANT: 如果您使用数据边界来满足数据驻留要求，则需要满足其他区域、API、配置和服务帐户要求。有关详细信息，请参阅 link:task-data-boundary-gcp.html["使用 Google Cloud 数据边界配置 Cloud Volumes ONTAP"]。
 
 
 

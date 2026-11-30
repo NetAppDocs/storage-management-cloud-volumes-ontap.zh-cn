@@ -1,0 +1,64 @@
+---
+sidebar: sidebar 
+permalink: task-data-boundary-gcp.html 
+keywords: regulatory requirements, assured workloads, data boundary, eu data boundary, data residency requirements, deployment manager permissions, data sovereignty 
+summary: 为了满足数据驻留和访问保护要求，请在由 Assured Workloads 控制包管理的 Google Cloud 项目中部署 Cloud Volumes ONTAP。 
+---
+= 使用 Google Cloud Data Boundary 配置 Cloud Volumes ONTAP
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+如果您的组织有管理数据驻留和访问护栏的法规要求，您可以在受 Assured Workloads 控制包管理的 Google Cloud 项目中部署 Cloud Volumes ONTAP。使用 Assured Workloads 控制包，数据将保留在您的项目和您选择的区域中（除非您配置了跨区域复制）。Cloud Volumes ONTAP 将仅在 Assured Workloads 组织策略强制执行的区域中部署节点、磁盘和分层存储桶。
+
+对 Google Cloud 数据边界的支持不会增加 Cloud Volumes ONTAP 许可证或功能费用。您的 Cloud Volumes ONTAP 许可证和 Google Cloud 基础设施费用将继续适用。Google 单独管理 Assured Workloads 许可和支持条款。当您通过 KMIP 使用 Google Cloud KMS 客户管理的密钥或外部密钥管理器时，您将保留对加密密钥的保管权。
+
+
+
+[[supported-control-packages]]
+== 支持的控制包
+
+目前，Cloud Volumes ONTAP 支持 link:https://docs.cloud.google.com/assured-workloads/docs/data-boundaries/eu-data-boundary["欧盟数据边界控制包"^]。确保您的部署与欧盟边界控制包中的区域保持一致。
+
+
+
+[[permissions]]
+== 权限
+
+* 禁用 Deployment Manager API。
+* 删除 link:https://docs.cloud.google.com/iam/docs/manage-access-service-accounts["服务帐户"^] 中的任何 Deployment Manager IAM 权限。
++
+
+TIP: 要查看所需的服务帐户权限，请参见 link:https://docs.netapp.com/us-en/console-setup-admin/reference-permissions-gcp.html["Google Cloud 权限"^]。
+
+
+
+
+
+[[deployment-requirements]]
+== 部署要求
+
+如果您使用的是客户管理的加密密钥，请在数据边界的受支持区域中配置 Cloud KMS 环，并授予 Cloud Volumes ONTAP 服务帐户访问权限。有关详细信息，请参阅 link:task-setting-up-gcp-encryption.html["将客户管理的加密密钥与 Cloud Volumes ONTAP 结合使用"]。
+
+
+
+[[configure-the-assured-workloads-folder]]
+== 配置 Assured Workloads 文件夹
+
+要为 Google Cloud 的 Cloud Volumes ONTAP 部署配置数据边界，请创建一个 Assured Workloads 文件夹。在控制包允许的区域中，将 Cloud Volumes ONTAP 部署在该文件夹下的项目中。有关详细信息，请参阅 link:https://docs.cloud.google.com/assured-workloads/docs/create-folder["创建新的 Assured Workloads 文件夹"^]。
+
+Google Cloud 会对该文件夹中的项目强制执行程序包的控制措施，例如允许的区域和服务。网络、加密密钥和访问配置应保持在边界和允许的区域内。
+
+.相关信息
+* link:https://docs.cloud.google.com/assured-workloads/docs/data-boundaries["Google Cloud 数据边界"]
+* link:https://docs.cloud.google.com/assured-workloads/docs/create-folder["创建新的 Assured Workloads 文件夹"^]
+* link:task-planning-your-config-gcp.html["在 Google Cloud 中规划您的Cloud Volumes ONTAP配置"]
+* link:task-deploying-gcp.html["在 Google Cloud 中启动Cloud Volumes ONTAP"]
+* link:https://docs.cloud.google.com/iam/docs/manage-access-service-accounts["管理对 Google Cloud 中服务帐户的访问"^]
+* link:https://docs.netapp.com/us-en/console-setup-admin/reference-permissions-gcp.html["Google Cloud 权限"^]
+
