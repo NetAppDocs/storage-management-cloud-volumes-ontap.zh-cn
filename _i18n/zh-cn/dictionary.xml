@@ -3483,12 +3483,7 @@
   <block id="7b2ff2cd0d40ee5016ce479175c970a7" category="doc">在 Azure 中为Cloud Volumes ONTAP启用 VMOrchestratorZonalMultiFD</block>
   <block id="e290db697594a259148850f7bb013a47" category="paragraph">除非您激活此功能，否则不会发生区域部署，并且之前的 LRS 非区域部署将生效。</block>
   <block id="ca010532511b0575d0c11648404720a6" category="inline-link-macro">Azure 中的高可用性对</block>
-  <block id="c3f8ce3d677b4ec2cfbd8d1b970709ef" category="paragraph">以具有“所有者”权限的用户身份执行以下步骤：</block>
   <block id="a93bb179c745fe75f85dde0b95c1960a" category="inline-link">Microsoft Azure 文档：Azure Cloud Shell 入门</block>
-  <block id="e7286c4e307a97c776eff6ab4e8ba851" category="list-text">从 Azure 门户访问 Azure Cloud Shell。欲了解更多信息，请参阅<block ref="79e899e2f648988ddbca1e7b38e41ae7" category="inline-link-rx"></block>。</block>
-  <block id="472f594d23164a9beaca05e0d7ade09f" category="list-text">注册<block ref="fdfb47698b60e554acc8cff3a6065992" prefix=" " category="inline-code"></block>通过运行以下命令来启用此功能：</block>
-  <block id="b395cf272b3b8a80dc6a30efd26b7d4b" category="paragraph">az 帐户设置 -s _&lt;Azure_subscription_name_or_ID&gt;_ az 功能注册 --name VMOrchestratorZonalMultiFD --namespace Microsoft.Compute</block>
-  <block id="c714fed49c96ca7466055ddd7dd981ba" category="paragraph">az feature show -n VMOrchestratorZonalMultiFD --namespace Microsoft.Compute { “id”：“/subscriptions/_&lt;ID&gt;_/providers/Microsoft.Features/providers/Microsoft.Compute/features/VMOrchestratorZonalMultiFD”， “name”：“Microsoft.Compute/VMOrchestratorZonalMultiFD”， “properties”：{ “state”：“Registered” }，“type”：“Microsoft.Features/providers/features” }</block>
   <block id="303aacd2fb75405c16e06a32d73c9c79" category="summary">借助 Azure 中的Cloud Volumes ONTAP ，您可以使用不同的网络隔离SnapMirror复制流量，以增强数据的安全性和性能。</block>
   <block id="21621fa11949957e26b3e8faa6ac858e" category="doc">在 Azure 中隔离SnapMirror流量</block>
   <block id="0f8fc7abeaf93224876aeb20cc640a67" category="paragraph">使用 Azure 中的Cloud Volumes ONTAP ，您可以将SnapMirror复制流量与数据和管理流量分离。为了将SnapMirror复制流量与数据流量隔离，您需要添加一个新的网络接口卡 (NIC)、一个相关的集群间 LIF 和一个不可路由的子网。</block>
@@ -7987,9 +7982,7 @@
   <block id="94347c199a7a4ebd4fba7154ec8933bf" category="summary">使用 Quick create 在 AWS 中将 Cloud Volumes ONTAP 部署为单节点系统或 HA 对。</block>
   <block id="a57a1b96ea094530212fd77b725f1189" category="summary">使用快速创建选项从一个页面在 Azure 中部署 Cloud Volumes ONTAP 单节点系统或 HA 对。</block>
   <block id="3121b8a3c6538f7909d9100244df588f" category="summary">在 Azure 中启用 VMOrchestratorZonalMultiFD 功能，以在单个可用区的单独故障域中部署 Cloud Volumes ONTAP HA 节点。</block>
-  <block id="7e4a7086b79bf35263b89ada99c0faa3" category="paragraph">若要在 Azure 的本地冗余存储（LRS）单可用性区域（AZ）中部署 Cloud Volumes ONTAP VM 实例，请为订阅激活 Microsoft<block ref="fdfb47698b60e554acc8cff3a6065992" prefix=" " category="inline-code"></block> 功能。在高可用性（HA）模式下，此功能允许您在同一可用性区域中的单独故障域中部署节点。</block>
   <block id="a9babbf2ebf83eaedf5a41c97fd93d99" category="paragraph">要了解有关在单个可用区中部署 VM 的信息，请参阅<block ref="c9a9063659db2ec9460653bbe2cdb792" category="inline-link-macro-rx"></block>。</block>
-  <block id="40f974be377190725820b48a37ccbc55" category="list-text">通过运行此命令验证注册状态，该命令返回的输出类似于以下示例：</block>
   <block id="ad74aaf2d1fc32813ef2c19a07f35b85" category="summary">在 AWS 中部署系统之前，请为 Cloud Volumes ONTAP 设置基于容量的许可证、AWS Marketplace 订阅、免费增值或 Keystone 订阅。</block>
   <block id="f2fb4af3acd9f85ca6f263859287b792" category="section-title">为独立 AWS 列表设置首选计费</block>
   <block id="a862ea4586a130b01ea03dcee93d0105" category="paragraph">控制台会自动查询 NetApp 的许可服务，以获取与您的 NetApp 支持站点帐户关联的许可证的详细信息。如果没有错误，控制台会自动添加许可证。</block>
@@ -8105,7 +8098,6 @@
   <block id="65408a2bebb31eae171bff9208d07aca" category="example-title">包括私有模式或受保护的部署的其他权限</block>
   <block id="a7bf57a4a04ee22e2853a7bad9f65410" category="paragraph">如果在私有模式或受保护环境中运行工具，还应向 YAML 文件添加<block ref="b366c1901726ed94faabaca293b342ab" prefix=" " category="inline-code"></block>权限。</block>
   <block id="28621d675922a13fd49ccbf9f15f647b" category="example-title">包括跨项目部署的其他权限（一个项目中的控制台代理，另一个项目中的 Cloud Volumes ONTAP）</block>
-  <block id="6169a66c038862b521ea775f72b95112" category="paragraph">在跨项目部署中，您为 Console 代理的项目创建前面的 YAML 文件。您需要为 Cloud Volumes ONTAP 资源所在的项目创建具有以下权限的第二个 YAML 文件：</block>
   <block id="6b64344e5eefde7b133cb1318bbf415d" category="list-text">使用控制台代理项目中的 YAML 文件中定义的权限，在 Google Cloud 中创建自定义角色。在跨项目设置中，您还可以在 Cloud Volumes ONTAP 资源所在的项目中创建此角色。<block ref="6da58a565048c2e2729af1e6e86faa69" prefix=" " category="inline-code"></block>有关详细信息，请参阅<block ref="501c40914d64ab1d645ef6b122f85e83" category="inline-link-rx"></block>。</block>
   <block id="88c21f467e22948cc713ce80cd8cc997" category="list-text">使用您的 NSS 凭据从<block ref="c78dfaf598bee0c97cb055febf7cde9c" category="inline-link-rx"></block>下载转换工具：<block ref="351cb02cba717c786694e4b04b17a03c" prefix=" " category="inline-code"></block></block>
   <block id="2707cef496585db395af17d9667509bd" category="example-title">在跨项目部署中运行该工具（一个项目中的控制台代理，另一个项目中的 Cloud Volumes ONTAP）</block>
@@ -8475,4 +8467,10 @@
   <block id="e5b886692c1530e384011352b5fa4aef" category="cell">HA 对支持的最大数据磁盘数量</block>
   <block id="80630f9a34e70648d20c159618dc76a2" category="section-title">在 Azure 中支持 Edsv5 系列虚拟机</block>
   <block id="f6e9da0dfc2253e357c926b47bfff625" category="paragraph">从 9.14.1 版本开始，Cloud Volumes ONTAP 现在支持以下 Edsv5 系列虚拟机。</block>
+  <block id="95a1a736c287635edba830c24663cec5" category="paragraph">在跨项目部署中，为 Console 代理的项目创建上一个 YAML 文件。您需要为 Cloud Volumes ONTAP 资源所在的项目创建具有以下权限的第二个 YAML 文件：</block>
+  <block id="496064b26ed88d218c2e197b60cdd1f3" category="paragraph">若要在 Azure 的本地冗余存储（LRS）单可用区（AZ）中部署 Cloud Volumes ONTAP VM 实例，请激活订阅的<block ref="fdfb47698b60e554acc8cff3a6065992" prefix=" " category="inline-code"></block>功能。在高可用性（HA）模式下，此功能允许您在同一可用区中的单独故障域中部署节点。</block>
+  <block id="bf192443cb0b864fdba6aad4653b84d6" category="admonition">以具有“所有者”权限的用户身份执行此任务。</block>
+  <block id="0f350b91a8a0e06ab9ee457813be82d6" category="list-text">从 Azure 门户访问 Azure Cloud Shell。有关详细说明，请参见<block ref="79e899e2f648988ddbca1e7b38e41ae7" category="inline-link-rx"></block>。</block>
+  <block id="d2cb21604fcfc61709b260cdc5dc5040" category="list-text">通过设置帐户范围然后注册该功能，来注册<block ref="fdfb47698b60e554acc8cff3a6065992" prefix=" " category="inline-code"></block>功能：</block>
+  <block id="8470baea581aedfac8ad13eab54ae4ff" category="list-text">使用命令<block ref="64678ac842c8db5a8f68d7b221448bf7" prefix=" " category="inline-code"></block>验证注册状态。如果注册成功，输出结果将与此示例类似：</block>
 </blocks>

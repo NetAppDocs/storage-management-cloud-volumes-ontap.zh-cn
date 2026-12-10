@@ -144,6 +144,7 @@ includedPermissions:
 - compute.instanceGroups.get
 - compute.instances.get
 - compute.regionBackendServices.get
+- compute.resourcePolicies.get
 - config.deployments.create
 - config.deployments.get
 - config.deployments.getLock
@@ -175,7 +176,7 @@ includedPermissions:
 .包括跨项目部署的其他权限（一个项目中的控制台代理，另一个项目中的 Cloud Volumes ONTAP）
 [%collapsible]
 ====
-在跨项目部署中，您为 Console 代理的项目创建前面的 YAML 文件。您需要为 Cloud Volumes ONTAP 资源所在的项目创建具有以下权限的第二个 YAML 文件：
+在跨项目部署中，为 Console 代理的项目创建上一个 YAML 文件。您需要为 Cloud Volumes ONTAP 资源所在的项目创建具有以下权限的第二个 YAML 文件：
 
 [source, cli]
 ----
@@ -190,6 +191,7 @@ includedPermissions:
 - compute.instanceGroups.get
 - compute.instances.get
 - compute.regionBackendServices.get
+- compute.resourcePolicies.get
 - deploymentmanager.deployments.get
 - deploymentmanager.deployments.list
 - deploymentmanager.manifests.get

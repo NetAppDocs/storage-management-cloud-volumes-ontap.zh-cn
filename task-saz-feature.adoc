@@ -14,28 +14,35 @@ summary: 在 Azure 中启用 VMOrchestratorZonalMultiFD 功能，以在单个可
 
 
 [role="lead"]
-若要在 Azure 的本地冗余存储（LRS）单可用性区域（AZ）中部署 Cloud Volumes ONTAP VM 实例，请为订阅激活 Microsoft `Microsoft.Compute/VMOrchestratorZonalMultiFD` 功能。在高可用性（HA）模式下，此功能允许您在同一可用性区域中的单独故障域中部署节点。
+若要在 Azure 的本地冗余存储（LRS）单可用区（AZ）中部署 Cloud Volumes ONTAP VM 实例，请激活订阅的 `Microsoft.Compute/VMOrchestratorZonalMultiFD`功能。在高可用性（HA）模式下，此功能允许您在同一可用区中的单独故障域中部署节点。
 
 除非您激活此功能，否则不会发生区域部署，并且之前的 LRS 非区域部署将生效。
 
 要了解有关在单个可用区中部署 VM 的信息，请参阅link:concept-ha-azure.html["Azure 中的高可用性对"]。
 
-以具有“所有者”权限的用户身份执行以下步骤：
+
+NOTE: 以具有“所有者”权限的用户身份执行此任务。
 
 .步骤
-. 从 Azure 门户访问 Azure Cloud Shell。欲了解更多信息，请参阅 https://learn.microsoft.com/en-us/azure/cloud-shell/get-started/["Microsoft Azure 文档：Azure Cloud Shell 入门"^]。
-. 注册 `Microsoft.Compute/VMOrchestratorZonalMultiFD`通过运行以下命令来启用此功能：
+. 从 Azure 门户访问 Azure Cloud Shell。有关详细说明，请参见 https://learn.microsoft.com/en-us/azure/cloud-shell/get-started/["Microsoft Azure 文档：Azure Cloud Shell 入门"^]。
+. 通过设置帐户范围然后注册该功能，来注册 `Microsoft.Compute/VMOrchestratorZonalMultiFD`功能：
 +
-[]
-====
-az 帐户设置 -s _<Azure_subscription_name_or_ID>_ az 功能注册 --name VMOrchestratorZonalMultiFD --namespace Microsoft.Compute
-
-====
-. 通过运行此命令验证注册状态，该命令返回的输出类似于以下示例：
+[source, cli]
+----
+az account set -s _<Azure_subscription_name_or_ID>_
+az feature register --name VMOrchestratorZonalMultiFD --namespace Microsoft.Compute
+----
+. 使用命令 `az feature show -n VMOrchestratorZonalMultiFD --namespace Microsoft.Compute`验证注册状态。如果注册成功，输出结果将与此示例类似：
 +
-[]
-====
-az feature show -n VMOrchestratorZonalMultiFD --namespace Microsoft.Compute { “id”：“/subscriptions/_<ID>_/providers/Microsoft.Features/providers/Microsoft.Compute/features/VMOrchestratorZonalMultiFD”， “name”：“Microsoft.Compute/VMOrchestratorZonalMultiFD”， “properties”：{ “state”：“Registered” }，“type”：“Microsoft.Features/providers/features” }
-
-====
+[source, cli]
+----
+{
+  "id": "/subscriptions/_<ID>_/providers/Microsoft.Features/providers/Microsoft.Compute/features/VMOrchestratorZonalMultiFD",
+  "name": "Microsoft.Compute/VMOrchestratorZonalMultiFD",
+  "properties": {
+    "state": "Registered"
+  },
+  "type": "Microsoft.Features/providers/features"
+}
+----
 
