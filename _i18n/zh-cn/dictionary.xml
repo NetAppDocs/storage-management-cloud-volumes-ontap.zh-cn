@@ -8078,10 +8078,8 @@
   <block id="066f3a9431c48361a10c813b2b187f91" category="section-title">2026年11月2日</block>
   <block id="08853958e0db62fd50058fd45b355d7a" category="inline-link">Console 代理 4.12.0</block>
   <block id="b2aa5fc60892f4965eac1f9ee3c256a9" category="paragraph"><block ref="b2aa5fc60892f4965eac1f9ee3c256a9" category="inline-link-rx"></block></block>
-  <block id="5ada900716280c702c5f6b2a13cccf71" category="list-text">在开始转换之前，我们建议您为 Cloud Volumes ONTAP 系统的根磁盘和启动磁盘创建快照。</block>
   <block id="ef65f3f94d877de929be359626901d12" category="list-text">在项目中启用 IAM 服务帐户凭据 API：</block>
   <block id="76f8caea778b35171e350499ebd5a417" category="list-text">允许您创建的服务帐户模拟 Console 代理服务帐户。为此，请将<block ref="923187d4bd3b6bfa56e7df07d12df709" prefix=" " category="inline-code"></block>角色授予您创建的服务帐户。</block>
-  <block id="435a8b22867c508e39228ff294ad3369" category="paragraph">该工具显示所有 Cloud Volumes ONTAP 系统和 SVM 详细信息的列表。运行完成后，您可以看到所有已转换系统的状态。每个转换后的系统都以 _&lt;system-name-imdeploy&gt;_ 格式显示在 Google Cloud Console 的 Infrastructure Manager 下。此格式表示 NetApp Console 现在使用 Infrastructure Manager API 来管理该 Cloud Volumes ONTAP 系统。</block>
   <block id="24872a3badce2466861f424f45ddc1df" category="paragraph">ONTAP 已发布与 Cloud Volumes ONTAP 版本 9.12.1、9.13.1、9.14.1、9.15.1、9.16.1、9.17.1、9.18.1 和 9.19.1 兼容的以下修补程序：</block>
   <block id="78008c5260700db5baf4534819697473" category="list-text">9.12.1P20HF1</block>
   <block id="0a353d36bdabea4b41e087d5e43942fb" category="list-text">9.13.1P21HF1</block>
@@ -8467,10 +8465,28 @@
   <block id="e5b886692c1530e384011352b5fa4aef" category="cell">HA 对支持的最大数据磁盘数量</block>
   <block id="80630f9a34e70648d20c159618dc76a2" category="section-title">在 Azure 中支持 Edsv5 系列虚拟机</block>
   <block id="f6e9da0dfc2253e357c926b47bfff625" category="paragraph">从 9.14.1 版本开始，Cloud Volumes ONTAP 现在支持以下 Edsv5 系列虚拟机。</block>
-  <block id="95a1a736c287635edba830c24663cec5" category="paragraph">在跨项目部署中，为 Console 代理的项目创建上一个 YAML 文件。您需要为 Cloud Volumes ONTAP 资源所在的项目创建具有以下权限的第二个 YAML 文件：</block>
   <block id="496064b26ed88d218c2e197b60cdd1f3" category="paragraph">若要在 Azure 的本地冗余存储（LRS）单可用区（AZ）中部署 Cloud Volumes ONTAP VM 实例，请激活订阅的<block ref="fdfb47698b60e554acc8cff3a6065992" prefix=" " category="inline-code"></block>功能。在高可用性（HA）模式下，此功能允许您在同一可用区中的单独故障域中部署节点。</block>
   <block id="bf192443cb0b864fdba6aad4653b84d6" category="admonition">以具有“所有者”权限的用户身份执行此任务。</block>
   <block id="0f350b91a8a0e06ab9ee457813be82d6" category="list-text">从 Azure 门户访问 Azure Cloud Shell。有关详细说明，请参见<block ref="79e899e2f648988ddbca1e7b38e41ae7" category="inline-link-rx"></block>。</block>
   <block id="d2cb21604fcfc61709b260cdc5dc5040" category="list-text">通过设置帐户范围然后注册该功能，来注册<block ref="fdfb47698b60e554acc8cff3a6065992" prefix=" " category="inline-code"></block>功能：</block>
   <block id="8470baea581aedfac8ad13eab54ae4ff" category="list-text">使用命令<block ref="64678ac842c8db5a8f68d7b221448bf7" prefix=" " category="inline-code"></block>验证注册状态。如果注册成功，输出结果将与此示例类似：</block>
+  <block id="6803a556b1832d4475e297c3b98b669b" category="list-text">如果 Console 代理服务帐户缺少权限，并且您开始转换，则部署将保留，并且该工具不会将其标记为成功。</block>
+  <block id="c1745a13ac25d2c3b1721f696444a38f" category="inline-xref">回滚转换</block>
+  <block id="8fb4e80eea6104a792453b45e5cd2523" category="paragraph">Cloud Volumes ONTAP 虚拟机、磁盘和负载平衡器保持运行，Deployment Manager 部署保持不变。修复服务帐户权限，<block ref="3fe154f7cc961b48b31313ea0d069733" category="inline-xref-macro-rx"></block>，然后再次运行转换。如果工具在创建 Infrastructure Manager 部署之前的权限检查期间停止，则不会留下任何内容。</block>
+  <block id="93b0b2e8fcb0b333767b591ece8af717" category="list-text">运行该工具的虚拟机不必位于 Cloud Volumes ONTAP 项目中。您可以在 Console 代理项目中创建虚拟机。其服务帐户必须在 Console 代理项目中拥有所需的权限。对于跨项目部署，该服务帐户还需要 Cloud Volumes ONTAP 项目中的跨项目权限。</block>
+  <block id="cd218c56ec9305d690afda22509bc4af" category="list-text">您可以使用一个转换虚拟机在多个项目中转换 Cloud Volumes ONTAP 系统。为每个系统使用相同的虚拟机，并且每个系统运行一次该工具。该虚拟机上的服务帐户必须在您转换的每个项目中具有所需的权限。对于不在 Console 代理项目中的系统，请传递<block ref="f7e3e3d772cff3d2bbd8e4d34df1cb4f" prefix=" " category="inline-code"></block>。如果您以后回滚转换，请使用同一个虚拟机。</block>
+  <block id="f09365dd1ce51efc5f0788032d48583a" category="list-text">在开始转换之前，请为 Cloud Volumes ONTAP 系统的根磁盘和启动磁盘创建快照。</block>
+  <block id="b281d55d64fd738c052f8102d4a2f069" category="list-text">对于专用模式部署或受保护的环境（如 VPC Service Controls 边界），请将<block ref="b366c1901726ed94faabaca293b342ab" prefix=" " category="inline-code"></block>添加到运行该工具的服务帐户中。这些部署使用专用工作程序池，该权限允许工具读取该池。</block>
+  <block id="90f4a6edbde9848e637fd130bf00cba8" category="paragraph">还请启用 Cloud Build API，完成在专用模式或受保护环境中的 Infrastructure Manager 配置中所述的工作程序池和网络设置，并在运行该工具时传递<block ref="8fc12ad6381abbb87712055c7f5e50f1" prefix=" " category="inline-code"></block>。允许此处列出的域（包括<block ref="cee17a2118e2f87df1ef45ab60919d83" prefix=" " category="inline-code"></block>）通过边界。</block>
+  <block id="2f4df542722148a618f23d4bacd325eb" category="paragraph">在跨项目部署中，为 Console 代理的项目创建上一个 YAML 文件。</block>
+  <block id="ee97fabad57b3051e184f672b82b7b20" category="paragraph">Deployment Manager 使用部署 Cloud Volumes ONTAP 的项目的凭据创建其部署，以便该部署始终驻留在 Cloud Volumes ONTAP 项目中。</block>
+  <block id="320c1a9cac97f49df9c2b9cadeae7203" category="paragraph">Infrastructure Manager 使用服务帐户的凭据创建其部署。该服务帐户是 Console 代理服务帐户，因此 Infrastructure Manager 部署驻留在 Console 代理项目中。Cloud Volumes ONTAP 虚拟机和磁盘保留在 Cloud Volumes ONTAP 项目中。当这两个项目不同时，传递<block ref="f771f2cb6e50d935d8e7d8a76e19a7e5" prefix=" " category="inline-code"></block>。</block>
+  <block id="1a93f04497cda7fc8a257a5cc99635e9" category="paragraph">您需要为 Cloud Volumes ONTAP 资源所在的项目创建具有以下权限的第二个 YAML 文件：</block>
+  <block id="a1adc8afa1f90d9cdf805e182dd776d6" category="paragraph">对于专用模式部署或受保护的环境（如 VPC Service Controls 边界），请将<block ref="b366c1901726ed94faabaca293b342ab" prefix=" " category="inline-code"></block>添加到运行该工具的服务帐户中。这些部署使用专用工作程序池，该权限允许工具读取该池。</block>
+  <block id="318883591f99a07bc8fce9337dabc13e" category="paragraph">转换成功完成后，工具将报告成功并显示所有 Cloud Volumes ONTAP 系统和 SVM 详细信息的列表。当它完成运行时，您可以看到所有转换系统的状态。每个转换后的系统都会以<block ref="05f95315730e3fb590203f9169b0ba3c" prefix=" " category="inline-code"></block>格式出现在 Google Cloud Console 的 Infrastructure Manager 下，且与 Cloud Volumes ONTAP 系统位于同一区域。此格式表示 NetApp Console 现在使用 Infrastructure Manager API 来管理该 Cloud Volumes ONTAP 系统。部署处于活动状态、已解锁，并且将<block ref="f631dfc7503c5d85f16c682b85b80daf" prefix=" " category="inline-code"></block>标签设置为<block ref="802024b279b2158800d75b4725bc77ba" prefix=" " category="inline-code"></block>。</block>
+  <block id="7d33e892840ae54083f3d9b31ec9bd17" category="paragraph">如果出现以下情况之一，则转换失败：</block>
+  <block id="dfd68a1660e3a53392d249ad8cf23f42" category="list-text">工具退出时出现错误</block>
+  <block id="e9625abf99fa01d73fbd7119dfce2709" category="list-text"><block ref="72a8ccd4685ef8e1092f438349121a54" prefix="" category="inline-code"></block> 存在，但没有 <block ref="f631dfc7503c5d85f16c682b85b80daf" prefix=" " category="inline-code"></block> 标签</block>
+  <block id="f6550ec217398efe7e03ba2c4496392a" category="list-text"><block ref="72a8ccd4685ef8e1092f438349121a54" prefix="" category="inline-code"></block> 已锁定或处于故障状态</block>
+  <block id="391c5b4764ec895f63c5a51d66a88928" category="paragraph">在这种情况下，Cloud Volumes ONTAP 系统仍然由其 Deployment Manager 部署管理。您需要回滚转换。虽然可以删除失败的转换，但不建议这样做，因为删除转换并不会放弃该策略。相反，<block ref="3fe154f7cc961b48b31313ea0d069733" category="inline-xref-macro-rx"></block>。</block>
 </blocks>

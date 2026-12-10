@@ -40,13 +40,23 @@ summary: 将 Google Cloud 中现有的 Cloud Volumes ONTAP 系统升级到 9.16.
 * 验证是否已启用 Google Cloud API，包括 Google Cloud Quotas API。请参阅 https://docs.netapp.com/us-en/console-setup-admin/task-install-agent-google-gcloud.html#step-5-enable-google-cloud-apis["启用 Google Cloud API"^]。
 * 验证 NetApp Console 代理的服务帐户是否具有所需的所有权限。请参阅 https://docs.netapp.com/us-en/console-setup-admin/reference-permissions-gcp.html#service-account-permissions["控制台代理的 Google Cloud 权限"^]。
 * 如果 Console 代理和 Cloud Volumes ONTAP 位于不同的项目中，请验证 Console 代理的服务帐户在 Cloud Volumes ONTAP 项目中是否具有所有必需的权限。有关向 Console 代理的服务帐户授予访问其他项目的权限的详细信息，请参见 https://docs.netapp.com/us-en/console-setup-admin/task-install-agent-google-console-gcloud.html#console-permissions-google["创建 Google Cloud 服务帐户以与代理一起使用"^]。
-* 在开始转换之前，我们建议您为 Cloud Volumes ONTAP 系统的根磁盘和启动磁盘创建快照。
+* 如果 Console 代理服务帐户缺少权限，并且您开始转换，则部署将保留，并且该工具不会将其标记为成功。
++
+Cloud Volumes ONTAP 虚拟机、磁盘和负载平衡器保持运行，Deployment Manager 部署保持不变。修复服务帐户权限，<<rollback,回滚转换>>，然后再次运行转换。如果工具在创建 Infrastructure Manager 部署之前的权限检查期间停止，则不会留下任何内容。
+
+* 运行该工具的虚拟机不必位于 Cloud Volumes ONTAP 项目中。您可以在 Console 代理项目中创建虚拟机。其服务帐户必须在 Console 代理项目中拥有所需的权限。对于跨项目部署，该服务帐户还需要 Cloud Volumes ONTAP 项目中的跨项目权限。
+* 您可以使用一个转换虚拟机在多个项目中转换 Cloud Volumes ONTAP 系统。为每个系统使用相同的虚拟机，并且每个系统运行一次该工具。该虚拟机上的服务帐户必须在您转换的每个项目中具有所需的权限。对于不在 Console 代理项目中的系统，请传递 `--console-agent-project-id``。如果您以后回滚转换，请使用同一个虚拟机。
+* 在开始转换之前，请为 Cloud Volumes ONTAP 系统的根磁盘和启动磁盘创建快照。
 +
 .对于私有模式或受保护模式部署，请确保满足以下附加先决条件：
 [%collapsible]
 ====
 ** 确保拥有最新的 Console 代理版本。从 NetApp 支持站点下载产品安装程序，然后在主机上手动安装代理，以便代理可以使用 Infrastructure Manager API。
 ** 如果在专用模式下运行该工具，请确保已启用 Cloud Build API 以及其他 API。请参阅 https://docs.netapp.com/us-en/console-setup-admin/task-install-agent-google-gcloud.html#step-5-enable-google-cloud-apis["启用 Google Cloud API"^]。
+** 对于专用模式部署或受保护的环境（如 VPC Service Controls 边界），请将 `cloudbuild.workerpools.get`添加到运行该工具的服务帐户中。这些部署使用专用工作程序池，该权限允许工具读取该池。
++
+还请启用 Cloud Build API，完成在专用模式或受保护环境中的 Infrastructure Manager 配置中所述的工作程序池和网络设置，并在运行该工具时传递 `--worker-pool`。允许此处列出的域（包括 `cloudbuild.googleapis.com`）通过边界。
+
 ** 确保已完成网络配置并为专用模式或受保护环境部署创建工作者池。请参阅 link:reference-networking-gcp.html#infrastructure-manager-configuration-in-private-mode-or-protected-environments["私有模式或受保护环境中的 Infrastructure Manager 配置"]。
 
 
@@ -176,7 +186,13 @@ includedPermissions:
 .包括跨项目部署的其他权限（一个项目中的控制台代理，另一个项目中的 Cloud Volumes ONTAP）
 [%collapsible]
 ====
-在跨项目部署中，为 Console 代理的项目创建上一个 YAML 文件。您需要为 Cloud Volumes ONTAP 资源所在的项目创建具有以下权限的第二个 YAML 文件：
+在跨项目部署中，为 Console 代理的项目创建上一个 YAML 文件。
+
+Deployment Manager 使用部署 Cloud Volumes ONTAP 的项目的凭据创建其部署，以便该部署始终驻留在 Cloud Volumes ONTAP 项目中。
+
+Infrastructure Manager 使用服务帐户的凭据创建其部署。该服务帐户是 Console 代理服务帐户，因此 Infrastructure Manager 部署驻留在 Console 代理项目中。Cloud Volumes ONTAP 虚拟机和磁盘保留在 Cloud Volumes ONTAP 项目中。当这两个项目不同时，传递 `--console-agent-project-id`。
+
+您需要为 Cloud Volumes ONTAP 资源所在的项目创建具有以下权限的第二个 YAML 文件：
 
 [source, cli]
 ----
@@ -252,6 +268,13 @@ project=PROJECT_ID
 . 提取下载的文件： `unzip <downloaded file name>`
 
 
+[NOTE]
+====
+对于专用模式部署或受保护的环境（如 VPC Service Controls 边界），请将 `cloudbuild.workerpools.get`添加到运行该工具的服务帐户中。这些部署使用专用工作程序池，该权限允许工具读取该池。
+
+还请启用 Cloud Build API，完成在专用模式或受保护环境中的 Infrastructure Manager 配置中所述的工作程序池和网络设置，并在运行该工具时传递 `--worker-pool`。允许此处列出的域（包括 `cloudbuild.googleapis.com`）通过边界。
+
+====
 [role="tabbed-block"]
 ====
 .Ubuntu
@@ -368,16 +391,26 @@ dmconvert \
 
 
 .完成后
-该工具显示所有 Cloud Volumes ONTAP 系统和 SVM 详细信息的列表。运行完成后，您可以看到所有已转换系统的状态。每个转换后的系统都以 _<system-name-imdeploy>_ 格式显示在 Google Cloud Console 的 Infrastructure Manager 下。此格式表示 NetApp Console 现在使用 Infrastructure Manager API 来管理该 Cloud Volumes ONTAP 系统。
+转换成功完成后，工具将报告成功并显示所有 Cloud Volumes ONTAP 系统和 SVM 详细信息的列表。当它完成运行时，您可以看到所有转换系统的状态。每个转换后的系统都会以 `<system-name-imdeploy>`格式出现在 Google Cloud Console 的 Infrastructure Manager 下，且与 Cloud Volumes ONTAP 系统位于同一区域。此格式表示 NetApp Console 现在使用 Infrastructure Manager API 来管理该 Cloud Volumes ONTAP 系统。部署处于活动状态、已解锁，并且将 `dmtoim-convert`标签设置为 `successful`。
 
 
 CAUTION: 转换后，请勿在 Google Cloud Console 中删除 Deployment Manager 的部署对象。此部署对象包含回滚转换后的系统可能需要的信息。
+
+如果出现以下情况之一，则转换失败：
+
+* 工具退出时出现错误
+* `<system-name>-imdeploy` 存在，但没有  `dmtoim-convert` 标签
+* `<system-name>-imdeploy` 已锁定或处于故障状态
+
+
+在这种情况下，Cloud Volumes ONTAP 系统仍然由其 Deployment Manager 部署管理。您需要回滚转换。虽然可以删除失败的转换，但不建议这样做，因为删除转换并不会放弃该策略。相反，<<rollback,回滚转换>>。
 
 如果需要回滚转换，则必须使用相同的 VM。如果已转换所有系统，并且不需要回滚到 Deployment Manager，则可以删除 VM。
 
 
 
 [[roll-back-the-conversion]]
+[[rollback]]
 == 回滚转换
 
 如果不想继续转换，可以按照以下步骤回滚到 Deployment Manager：
